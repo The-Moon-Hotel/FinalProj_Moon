@@ -2,7 +2,7 @@
 
 ## DB와 실행
 
-기본 DB는 `2je7.synology.me:3306/themoon`입니다. 새 DB를 준비할 때는 MariaDB에서 `themoon`을 만든 후 [db/schema.sql](db/schema.sql)을 적용합니다. 스크립트는 지점 3곳, 지점별 객실 항목 4개, 부대시설 4개를 등록합니다. 기존 데이터가 있는 DB를 복원할 때는 먼저 백업과 스키마를 확인하세요.
+기본 DB는 `<NAS_HOST>:3306/themoon`입니다. 새 DB를 준비할 때는 MariaDB에서 `themoon`을 만든 후 [db/schema.sql](db/schema.sql)을 적용합니다. 스크립트는 지점 3곳, 지점별 객실 항목 4개, 부대시설 4개를 등록합니다. 기존 데이터가 있는 DB를 복원할 때는 먼저 백업과 스키마를 확인하세요.
 
 프로젝트 루트의 `.env.local`에 앱에서 사용할 DB 계정을 설정합니다. 파일은 Git에서 제외됩니다. 환경 변수로도 같은 설정을 전달할 수 있습니다.
 
@@ -46,7 +46,7 @@ GitHub 저장소의 **Settings → Environments → production → Environment s
 운영 DB 계정은 NAS 컨테이너에서 접속할 수 있어야 합니다. DB 비밀번호와 같은 민감한 값은 `NAS_APP_ENV`에 입력합니다.
 
 ```dotenv
-SPRING_DATASOURCE_URL=jdbc:mariadb://2je7.synology.me:3306/themoon?sslMode=verify-full
+SPRING_DATASOURCE_URL=jdbc:mariadb://<NAS_HOST>:3306/themoon?sslMode=verify-full
 SPRING_DATASOURCE_USERNAME=themoon_app
 SPRING_DATASOURCE_PASSWORD='여기에_NAS용_DB_비밀번호'
 ```
